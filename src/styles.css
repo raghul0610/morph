@@ -26,3 +26,9 @@
 .step-rationale{color:#a5b879!important}
 .agent-input-wrap button:disabled{opacity:.4;cursor:not-allowed}
 .suggestion:disabled{opacity:.55;cursor:wait}
+
+.clarification-input{display:flex;gap:8px;align-items:center}
+.clarification-input input{flex:1;min-width:0;background:#11161b;border:1px solid #3b4030;border-radius:6px;color:#e8eaed;padding:9px 10px;font-size:10px;outline:none}
+.clarification-input input:focus{border-color:#a8c45e}
+.clarification-input .primary-button{white-space:nowrap}
+@media(max-width:520px){.clarification-input{align-items:stretch;flex-direction:column}.clarification-input .primary-button{align-self:flex-end}}
