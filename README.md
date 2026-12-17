@@ -43,3 +43,17 @@ Read [Project Phases](docs/PROJECT_PHASES.md) first, then [AWS Learning Path](do
 ## Scope
 
 Morph is not an unrestricted autonomous administrator and does not replace the AWS Management Console or AWS documentation. The initial release focuses on a small set of supported workflows, clear explanations, safe inspection, and approval-gated changes.
+
+
+## Phase 1 prototype
+
+The `phase-1/adaptive-workspace` branch contains a Vite + React + TypeScript frontend prototype. It uses deterministic demo intent routing and simulated AWS scenarios to demonstrate adaptive layouts. It does **not** connect to AWS or make AWS API calls yet.
+
+Run locally:
+
+```bash
+npm install
+npm run dev
+```
+
+See [MVP scope and acceptance criteria](docs/MVP_SCOPE.md).
