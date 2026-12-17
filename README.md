@@ -14,6 +14,7 @@ This repository starts with product, architecture, learning, and safety document
 - [AWS beginner-to-advanced learning path](docs/AWS_LEARNING_PATH.md)
 - [Initial architecture and execution lifecycle](docs/ARCHITECTURE.md)
 - [Security, permissions, and cost controls](docs/SECURITY_AND_COST.md)
+- [Phase 2 planner contract and verification](docs/PHASE_2_PLANNER.md)
 
 ## Core principles
 
