@@ -6,7 +6,7 @@ Morph is a WebMorph hackathon project. Users describe an AWS goal in natural lan
 
 ## Current status
 
-This repository starts with product, architecture, learning, and safety documentation. Implementation has not yet been completed.
+This repository starts with product, architecture, learning, and safety documentation. Phase 1 established the adaptive workspace. Phase 2 adds a validated planning API with an optional Amazon Bedrock backend and a deterministic local fallback.
 
 ## Documentation
 
@@ -44,6 +44,22 @@ Read [Project Phases](docs/PROJECT_PHASES.md) first, then [AWS Learning Path](do
 
 Morph is not an unrestricted autonomous administrator and does not replace the AWS Management Console or AWS documentation. The initial release focuses on a small set of supported workflows, clear explanations, safe inspection, and approval-gated changes.
 
+
+## Phase 2 — structured planning
+
+The API accepts a natural-language objective at `POST /api/plan`. It uses Amazon Bedrock Converse when `BEDROCK_MODEL_ID` is configured; otherwise it returns a clearly labelled deterministic fallback plan. Both paths pass through the same Zod schema before the frontend applies the response.
+
+### Run locally
+
+```bash
+npm install
+cp .env.example .env
+npm run dev
+```
+
+The frontend runs on Vite and proxies `/api` to the local Express API on port 8787. To enable Bedrock, set `AWS_REGION` and `BEDROCK_MODEL_ID` in `.env`, then authenticate through the AWS SDK credential chain (for example, an AWS profile or IAM Identity Center). Do not put access keys in `.env`.
+
+This phase only plans and adapts the interface. It does not call service APIs, navigate the AWS Console, or create/modify/delete resources. A Bedrock model response is untrusted input and is validated before rendering.
 
 ## Phase 1 prototype
 
