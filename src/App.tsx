@@ -2,8 +2,7 @@ import { useMemo, useState } from "react";
 import {
   Activity, ArrowRight, ArrowUpRight, Bot, Check, ChevronDown, CircleHelp,
   Cloud, Code2, Command, Database, FileText, Gauge, LayoutDashboard, Menu,
-  MessageSquare, Plus, Search, Send, ShieldCheck, Sparkles, Terminal,
-  Workflow, X,
+  Plus, Send, ShieldCheck, Sparkles, Terminal, X,
 } from "lucide-react";
 
 type WorkspaceMode = "overview" | "deploy" | "investigate" | "learn";
@@ -59,7 +58,6 @@ function inferMode(text: string): WorkspaceMode {
 function App() {
   const [prompt, setPrompt] = useState("");
   const [mode, setMode] = useState<WorkspaceMode>("overview");
-  const [activePreset, setActivePreset] = useState(0);
   const [showPlan, setShowPlan] = useState(true);
   const [mobileNav, setMobileNav] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -98,7 +96,7 @@ function App() {
           <section className="workspace">
             <div className="intro"><div className="eyebrow"><span className="eyebrow-line"/>{copy.eyebrow}</div><h1>{copy.title}</h1><p>{copy.description}</p></div>
 
-            {!submitted && <div className="prompt-panel"><div className="prompt-heading"><div className="agent-icon"><Bot size={18}/></div><div><strong>What are you trying to do?</strong><span>Describe the outcome. You don't need to know AWS terminology.</span></div></div><form onSubmit={(event) => { event.preventDefault(); transform(prompt); }}><textarea value={prompt} onChange={(event) => setPrompt(event.target.value)} placeholder="For example: I built a React website and want to put it online. I don't know which AWS services to use." rows={3}/><div className="prompt-footer"><span><Command size={13}/> Morph will ask if it needs more information</span><button className="primary-button" type="submit" disabled={!prompt.trim()}>Build my workspace <ArrowRight size={15}/></button></div></form><div className="suggestions-label">OR START WITH AN EXAMPLE</div><div className="suggestions">{presets.map((preset, index) => <button key={preset.label} className="suggestion" onClick={() => { setActivePreset(index); transform(preset.prompt, preset.mode); }}><span>{preset.label}</span><ArrowUpRight size={14}/></button>)}</div></div>}
+            {!submitted && <div className="prompt-panel"><div className="prompt-heading"><div className="agent-icon"><Bot size={18}/></div><div><strong>What are you trying to do?</strong><span>Describe the outcome. You don't need to know AWS terminology.</span></div></div><form onSubmit={(event) => { event.preventDefault(); transform(prompt); }}><textarea value={prompt} onChange={(event) => setPrompt(event.target.value)} placeholder="For example: I built a React website and want to put it online. I don't know which AWS services to use." rows={3}/><div className="prompt-footer"><span><Command size={13}/> Morph will ask if it needs more information</span><button className="primary-button" type="submit" disabled={!prompt.trim()}>Build my workspace <ArrowRight size={15}/></button></div></form><div className="suggestions-label">OR START WITH AN EXAMPLE</div><div className="suggestions">{presets.map((preset, index) => <button key={preset.label} className="suggestion" onClick={() => transform(preset.prompt, preset.mode)}><span>{preset.label}</span><ArrowUpRight size={14}/></button>)}</div></div>}
 
             {submitted && <div className="task-banner"><div className="task-banner-icon"><Check size={16}/></div><div><span className="task-label">YOUR OBJECTIVE</span><strong>{prompt}</strong></div><button className="text-button" onClick={() => setSubmitted(false)}>Edit request</button></div>}
 
