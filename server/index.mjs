@@ -113,7 +113,7 @@ app.post("/api/plan", async (req, res) => {
       inferenceConfig: { maxTokens: 1200, temperature: 0.2, topP: 0.8 }
     }));
     const output = response.output?.message?.content?.find((part) => part.text)?.text ?? "";
-    const jsonText = output.trim().replace(/^\\x60{3}(?:json)?\\s*/i, "").replace(/\\s*\\x60{3}$/, "");
+    const jsonText = output.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
     const parsed = JSON.parse(jsonText);
     const plan = planSchema.parse(parsed);
     return res.json({ ...plan, source: "bedrock" });
